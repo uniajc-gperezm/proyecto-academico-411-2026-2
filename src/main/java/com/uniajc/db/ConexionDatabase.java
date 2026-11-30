@@ -8,7 +8,6 @@ import java.sql.SQLException;
 // Otras importaciones necesarias para gestionar archivos de propiedades
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import java.util.Properties;
@@ -24,32 +23,44 @@ public class ConexionDatabase {
      * @return Objeto Connection listo para usar.
      */
     public static Connection getConnection() {
+        try {
+            if (connection == null || connection.isClosed()) {
+                File archivoConfig = new File("config.properties");
+                if (!archivoConfig.exists() || !archivoConfig.isFile()) {
+                    throw new IllegalStateException(
+                        "No se encontró el archivo config.properties. Crea el archivo a partir de config.properties.example."
+                    );
+                }
 
-        Properties properties = new Properties();
+                Properties properties = new Properties();
+                try (FileInputStream fis = new FileInputStream(archivoConfig)) {
+                    properties.load(fis);
+                }
 
-        if (connection == null) {
-            try {
+                String url = properties.getProperty("URL");
+                String user = properties.getProperty("USERNAME");
+                String password = properties.getProperty("PASSWORD");
 
-                // Cargar las propiedades desde el archivo config.properties
-                properties.load(new FileInputStream(new File("config.properties")));
+                if (url == null || url.isBlank() || user == null || user.isBlank() || password == null) {
+                    throw new IllegalStateException(
+                        "El archivo config.properties debe contener las claves URL, USERNAME y PASSWORD."
+                    );
+                }
 
-                // Leer los parámetros de conexión
-                String url = properties.get("URL").toString();
-                String user = properties.get("USERNAME").toString();
-                String password = properties.get("PASSWORD").toString();
-
-                // Establecer la conexión
-                connection = DriverManager.getConnection(url, user, password);
-                System.out.println("Conexion exitosa.");
-            } catch (SQLException error) {
-                System.out.println("Failed to establish connection. " + error.getMessage());
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            } catch (IOException e) {
-                e.printStackTrace();
+                connection = DriverManager.getConnection(url.trim(), user.trim(), password.trim());
             }
+            return connection;
+        } catch (SQLException error) {
+            throw new IllegalStateException(
+                "No se pudo conectar a la base de datos. Revisa config.properties. Detalle: " + error.getMessage(),
+                error
+            );
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                "Error al leer config.properties: " + e.getMessage(),
+                e
+            );
         }
-        return connection;
     }
 
     /**

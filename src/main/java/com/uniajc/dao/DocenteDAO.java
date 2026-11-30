@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class DocenteDAO {
 
@@ -81,5 +82,31 @@ public class DocenteDAO {
             System.err.println("Error al eliminar docente: " + e.getMessage());
             return false;
         }
+    }
+
+    // Busca un docente por su identificador único
+    public Optional<Docente> buscarPorId(int id) {
+        String sql = "SELECT * FROM Docente WHERE id=?";
+        try (Connection conn = ConexionDatabase.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Docente doc = new Docente();
+                    doc.setId(rs.getInt("id"));
+                    doc.setName(rs.getString("name"));
+                    doc.setSpecialty(rs.getString("specialty"));
+                    doc.setEmail(rs.getString("email"));
+                    if (rs.getTimestamp("created_at") != null) {
+                        doc.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
+                    }
+                    return Optional.of(doc);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar docente por ID: " + e.getMessage());
+        }
+        return Optional.empty();
     }
 }

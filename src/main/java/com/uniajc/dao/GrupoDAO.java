@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class GrupoDAO {
 
@@ -84,5 +85,32 @@ public class GrupoDAO {
             System.err.println("Error al eliminar grupo: " + e.getMessage());
             return false;
         }
+    }
+
+    // Busca un grupo por su identificador único
+    public Optional<Grupo> buscarPorId(int id) {
+        String sql = "SELECT * FROM Grupo WHERE id=?";
+        try (Connection conn = ConexionDatabase.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Grupo grupo = new Grupo();
+                    grupo.setId(rs.getInt("id"));
+                    grupo.setIdMateria(rs.getInt("id_materia"));
+                    grupo.setIdDocente(rs.getInt("id_docente"));
+                    grupo.setClassroom(rs.getString("classroom"));
+                    grupo.setSchedule(rs.getString("schedule"));
+                    if (rs.getTimestamp("created_at") != null) {
+                        grupo.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
+                    }
+                    return Optional.of(grupo);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar grupo por ID: " + e.getMessage());
+        }
+        return Optional.empty();
     }
 }

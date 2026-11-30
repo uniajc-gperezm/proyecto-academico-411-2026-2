@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class MateriaDAO {
 
@@ -78,5 +79,30 @@ public class MateriaDAO {
             System.err.println("Error al eliminar materia: " + e.getMessage());
             return false;
         }
+    }
+
+    // Busca una materia por su identificador único
+    public Optional<Materia> buscarPorId(int id) {
+        String sql = "SELECT * FROM Materia WHERE id=?";
+        try (Connection conn = ConexionDatabase.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Materia mat = new Materia();
+                    mat.setId(rs.getInt("id"));
+                    mat.setName(rs.getString("name"));
+                    mat.setCredits(rs.getInt("credits"));
+                    if (rs.getTimestamp("created_at") != null) {
+                        mat.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
+                    }
+                    return Optional.of(mat);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar materia por ID: " + e.getMessage());
+        }
+        return Optional.empty();
     }
 }

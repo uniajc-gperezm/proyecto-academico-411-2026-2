@@ -1,0 +1,290 @@
+/* Hoja de estilos principal - Sistema Académico UNIAJC */
+/* Paleta oficial:
+   Primario: #2980B9
+   Fondo secundario: #ECF0F1
+   Error/Eliminar: #E74C3C
+   Éxito/Guardar: #27AE60
+   Advertencia: #F39C12
+   Texto principal: #2C3E50
+   Texto secundario: #7F8C8D
+*/
+
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #2C3E50;
+}
+
+/* Encabezado superior de la aplicación */
+.barra-titulo {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 14px 20px 10px 20px;
+    -fx-border-color: #ECF0F1;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.titulo-app {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.subtitulo-app {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7F8C8D;
+}
+
+/* Pestañas principales (TabPane) */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #ECF0F1;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 18px;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #2C3E50;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #2980B9 transparent transparent transparent;
+    -fx-border-width: 3px 0 0 0;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #2980B9;
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* Contenedor de cada vista CRUD */
+.panel-vista {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 16px 20px;
+}
+
+.barra-acciones {
+    -fx-background-color: #ECF0F1;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+}
+
+/* Campos de texto y combos */
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #BDC3C7;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 10px;
+    -fx-text-fill: #2C3E50;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2980B9;
+    -fx-border-width: 1.5px;
+}
+
+/* Botones modernos planos con efecto hover y hundimiento al presionar */
+.button {
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 7px 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-translate-y: 1px;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+/* Botón primario azul (#2980B9) */
+.btn-primario {
+    -fx-background-color: #2980B9;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #2471A3;
+}
+
+.btn-primario:pressed {
+    -fx-background-color: #1F618D;
+}
+
+/* Botón guardar verde (#27AE60) */
+.btn-guardar {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-guardar:hover {
+    -fx-background-color: #229954;
+}
+
+.btn-guardar:pressed {
+    -fx-background-color: #1E8449;
+}
+
+/* Botón eliminar rojo (#E74C3C) */
+.btn-eliminar {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-eliminar:hover {
+    -fx-background-color: #CB4335;
+}
+
+.btn-eliminar:pressed {
+    -fx-background-color: #B03A2E;
+}
+
+/* Botón cancelar / secundario gris claro con borde */
+.btn-cancelar {
+    -fx-background-color: #ECF0F1;
+    -fx-text-fill: #2C3E50;
+    -fx-border-color: #BDC3C7;
+    -fx-border-width: 1px;
+}
+
+.btn-cancelar:hover {
+    -fx-background-color: #DFE6E9;
+}
+
+.btn-cancelar:pressed {
+    -fx-background-color: #D0D7DE;
+}
+
+/* Tabla limpia y moderna */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #ECF0F1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #ECF0F1;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 4px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #DFE6E9 transparent transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2C3E50;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 8px;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-cell-size: 34px;
+    -fx-border-color: transparent transparent #F2F4F4 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F7F9FA;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #D6EAF8;
+}
+
+.table-row-cell:selected .text,
+.table-row-cell:selected .table-cell {
+    -fx-fill: #2C3E50;
+    -fx-text-fill: #2C3E50;
+}
+
+.table-cell {
+    -fx-padding: 6px 8px;
+    -fx-text-fill: #2C3E50;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.etiqueta-vacia {
+    -fx-text-fill: #7F8C8D;
+    -fx-font-size: 14px;
+}
+
+/* Avisos y etiquetas de estado */
+.aviso-exito {
+    -fx-background-color: #E8F8F5;
+    -fx-text-fill: #27AE60;
+    -fx-border-color: #27AE60;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 12px;
+    -fx-font-weight: bold;
+}
+
+.aviso-error {
+    -fx-background-color: #FDEDEC;
+    -fx-text-fill: #E74C3C;
+    -fx-border-color: #E74C3C;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 12px;
+    -fx-font-weight: bold;
+}
+
+.aviso-advertencia {
+    -fx-background-color: #FEF9E7;
+    -fx-text-fill: #D68910;
+    -fx-border-color: #F39C12;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 12px;
+    -fx-font-weight: bold;
+}
+
+/* Diálogo modal de formulario */
+.dialogo-contenedor {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 20px 24px;
+}
+
+.dialogo-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2980B9;
+}
+
+.etiqueta-campo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.etiqueta-error-formulario {
+    -fx-text-fill: #E74C3C;
+    -fx-background-color: #FDEDEC;
+    -fx-padding: 8px 10px;
+    -fx-background-radius: 6px;
+    -fx-border-color: #E74C3C;
+    -fx-border-radius: 6px;
+    -fx-font-size: 12px;
+}

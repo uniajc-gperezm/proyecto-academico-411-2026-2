@@ -14,13 +14,20 @@ public class Estudiante {
     public Estudiante() {
     }
 
-    // Constructor con parámetros
+    // Constructor con parámetros completos
     public Estudiante(int id, String name, String program, String email, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.program = program;
         this.email = email;
         this.createdAt = createdAt;
+    }
+
+    // Constructor sin id ni fecha para creación de nuevos estudiantes
+    public Estudiante(String name, String program, String email) {
+        this.name = name;
+        this.program = program;
+        this.email = email;
     }
 
     // --- Getters y Setters ---

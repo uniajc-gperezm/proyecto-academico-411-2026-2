@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class InscripcionDAO {
 
@@ -84,5 +85,32 @@ public class InscripcionDAO {
             System.err.println("Error al eliminar inscripción: " + e.getMessage());
             return false;
         }
+    }
+
+    // Busca una inscripción por su identificador único
+    public Optional<Inscripcion> buscarPorId(int id) {
+        String sql = "SELECT * FROM Inscripcion WHERE id=?";
+        try (Connection conn = ConexionDatabase.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Inscripcion ins = new Inscripcion();
+                    ins.setId(rs.getInt("id"));
+                    ins.setIdEstudiante(rs.getInt("id_estudiante"));
+                    ins.setIdGrupo(rs.getInt("id_grupo"));
+                    ins.setFinalGrade(rs.getDouble("final_grade"));
+                    ins.setStatus(rs.getString("status"));
+                    if (rs.getTimestamp("created_at") != null) {
+                        ins.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
+                    }
+                    return Optional.of(ins);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al buscar inscripción por ID: " + e.getMessage());
+        }
+        return Optional.empty();
     }
 }

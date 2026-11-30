@@ -1,0 +1,6 @@
+# Archivo de ejemplo de configuración de base de datos (PostgreSQL en Neon)
+# Copia este archivo como "config.properties" en la raíz del proyecto y reemplaza con tus credenciales reales.
+
+URL=jdbc:postgresql://ep-ejemplo-123456.us-east-2.aws.neon.tech/neondb?sslmode=require
+USERNAME=tu_usuario_neon
+PASSWORD=tu_password_neon
