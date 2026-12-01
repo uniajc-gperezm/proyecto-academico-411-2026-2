@@ -1,64 +1,69 @@
-# PRÁCTICA ACADÉMICA - SISTEMA DE GESTIÓN UNIAJC (MVC + DB)
+# Sistema de Gestión Académica UNIAJC (MVC + JavaFX + PostgreSQL)
 
-## Objetivo
-Replicar el ecosistema académico propuesto en el diagrama Mermaid, siguiendo los estándares de arquitectura en capas (Entidad, DAO, Service, Controller, Vista).
-
-## Diagrama del Ecosistema
-```mermaid
-classDiagram
-    class Estudiante {
-        +int id_estudiante
-        +string nombre
-        +string apellido
-        +string email
-    }
-
-    class Docente {
-        +int id_docente
-        +string nombre
-        +string especialidad
-    }
-
-    class Materia {
-        +int id_materia
-        +string nombre_materia
-        +int creditos
-    }
-
-    class Grupo {
-        +int id_grupo
-        +int id_materia
-        +int id_docente
-        +string aula
-        +string horario
-    }
-
-    class Inscripcion_Curso {
-        +int id_inscripcion
-        +int id_estudiante
-        +int id_grupo
-        +float nota_final
-        +string estado
-    }
-
-    Estudiante "1" -- "*" Inscripcion_Curso : se inscribe
-    Grupo "1" -- "*" Inscripcion_Curso : contiene alumnos
-    Materia "1" -- "*" Grupo : se dicta en
-    Docente "1" -- "*" Grupo : imparte
-```
-
-## Instrucciones para el Estudiante:
-1.  **Crea tu propia rama:** `feature/practica-[TuNombre]`.
-2.  **Entidad:** Crea las clases en el paquete `com.uniajc.modelo` para las entidades restantes.
-3.  **DAO:** Implementa la persistencia en `com.uniajc.modelo` usando JDBC y `ConexionDatabase`.
-4.  **Servicio:** Agrega la lógica de negocio (validaciones de integridad).
-5.  **Vistas:** Implementa interfaces tanto para Scanner como para Swing.
-6.  **Pruebas:** Asegúrate de que tu código pase los tests de validación del docente.
-
-## Configuración de BD:
-Usa el archivo `config.properties` en la raíz para configurar tu conexión a MySQL, Postgres (Neon) o SQLite local.
+Aplicación de escritorio en **Java 17**, **Maven**, **JavaFX** y **PostgreSQL (Neon)** para la gestión académica de **Estudiantes, Docentes, Materias, Grupos e Inscripciones**, siguiendo arquitectura en capas (**Modelo → DAO → Servicio → Controlador → Vista**).
 
 ---
-*Recuerda: El Modelo nunca debe hablar con el usuario (sin System.out). El Controlador orquesta y la Vista interactúa.*
 
-Creado para una prueba.
+## Arquitectura del Proyecto
+
+```text
+src/
+├── main/
+│   ├── java/com/uniajc/
+│   │   ├── Main.java                 # Lanzador de la aplicación JavaFX
+│   │   ├── db/                       # Conexión JDBC a PostgreSQL (ConexionDatabase)
+│   │   ├── modelo/                   # Entidades: Estudiante, Docente, Materia, Grupo, Inscripcion
+│   │   ├── dao/                      # Persistencia JDBC CRUD + buscarPorId
+│   │   ├── servicios/                # Reglas de negocio y validaciones (sin System.out)
+│   │   ├── controlador/              # Controladores delgados entre vista y servicio
+│   │   └── vista/                    # Interfaz JavaFX (MainApp, VistaCrudBase, 5 vistas)
+│   └── resources/
+│       └── estilos.css               # Hoja de estilos con la paleta oficial UNIAJC
+└── test/
+    └── java/com/uniajc/servicios/    # Pruebas unitarias con JUnit 5 + Mockito
+sql/
+└── schema.sql                        # Script CREATE TABLE IF NOT EXISTS para PostgreSQL/Neon
+config.properties.example             # Plantilla de configuración de base de datos
+```
+
+---
+
+## 1. Configuración de Base de Datos (Neon / PostgreSQL)
+
+1. Copia el archivo de ejemplo `config.properties.example` como **`config.properties`** en la raíz del proyecto (este archivo está ignorado en `.gitignore` para proteger tus credenciales):
+
+   ```properties
+   URL=jdbc:postgresql://TU-HOST-NEON/neondb?sslmode=require
+   USERNAME=tu_usuario
+   PASSWORD=tu_password
+   ```
+
+2. Ejecuta el script [`sql/schema.sql`](sql/schema.sql) en el **SQL Editor** de Neon para crear las 5 tablas (`Estudiante`, `Docente`, `Materia`, `Grupo`, `Inscripcion`) sin eliminar datos existentes.
+
+---
+
+## 2. Compilar, Ejecutar y Probar
+
+### Compilar el proyecto
+```bash
+mvn -q clean compile
+```
+
+### Ejecutar la interfaz gráfica JavaFX
+```bash
+mvn javafx:run
+```
+También puedes ejecutar directamente la clase `com.uniajc.Main` desde tu IDE.
+
+### Ejecutar las pruebas unitarias (JUnit 5 + Mockito)
+Las pruebas simulan los DAOs con Mockito y **no requieren conexión a la base de datos real**:
+```bash
+mvn test
+```
+
+---
+
+## Reglas de Diseño Respetadas
+- **Modelo y Servicio** no utilizan `System.out` ni interactúan directamente con el usuario.
+- Toda operación de base de datos en la interfaz se ejecuta fuera del hilo de JavaFX (`TareaAsincrona` con `javafx.concurrent.Task`).
+- Las validaciones de negocio lanzan `IllegalArgumentException` con mensajes claros en español mostrados dentro del formulario modal.

@@ -2,7 +2,6 @@ package com.uniajc.vista;
 
 import java.net.URL;
 import javafx.application.Application;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
@@ -31,15 +30,21 @@ public class MainApp extends Application {
         encabezado.getStyleClass().add("barra-titulo");
         raiz.setTop(encabezado);
 
-        // Panel de 5 pestañas principales
+        // Vistas CRUD de los 5 módulos (solo la primera carga al arrancar; las demás cargan al seleccionar)
+        VistaEstudiante vistaEstudiante = new VistaEstudiante();
+        VistaDocente vistaDocente = new VistaDocente(false);
+        VistaMateria vistaMateria = new VistaMateria(false);
+        VistaGrupo vistaGrupo = new VistaGrupo(false);
+        VistaInscripcion vistaInscripcion = new VistaInscripcion(false);
+
         TabPane tabPane = new TabPane();
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
-        Tab tabEstudiantes = new Tab("Estudiantes", new VistaEstudiante());
-        Tab tabDocentes = new Tab("Docentes", crearVistaPendiente("Docentes", "Se habilitará en la Fase 2"));
-        Tab tabMaterias = new Tab("Materias", crearVistaPendiente("Materias", "Se habilitará en la Fase 2"));
-        Tab tabGrupos = new Tab("Grupos", crearVistaPendiente("Grupos", "Se habilitará en la Fase 3"));
-        Tab tabInscripciones = new Tab("Inscripciones", crearVistaPendiente("Inscripciones", "Se habilitará en la Fase 3"));
+        Tab tabEstudiantes = crearPestana("Estudiantes", vistaEstudiante, false);
+        Tab tabDocentes = crearPestana("Docentes", vistaDocente, true);
+        Tab tabMaterias = crearPestana("Materias", vistaMateria, true);
+        Tab tabGrupos = crearPestana("Grupos", vistaGrupo, true);
+        Tab tabInscripciones = crearPestana("Inscripciones", vistaInscripcion, true);
 
         tabPane.getTabs().addAll(
                 tabEstudiantes,
@@ -64,17 +69,16 @@ public class MainApp extends Application {
         stage.show();
     }
 
-    private VBox crearVistaPendiente(String modulo, String detalle) {
-        Label lblModulo = new Label("Módulo de " + modulo);
-        lblModulo.getStyleClass().add("titulo-app");
-
-        Label lblDetalle = new Label(detalle);
-        lblDetalle.getStyleClass().add("etiqueta-vacia");
-
-        VBox caja = new VBox(8, lblModulo, lblDetalle);
-        caja.setAlignment(Pos.CENTER);
-        caja.getStyleClass().add("panel-vista");
-        return caja;
+    private Tab crearPestana(String titulo, VistaCrudBase<?> vista, boolean recargarAlSeleccionar) {
+        Tab tab = new Tab(titulo, vista);
+        if (recargarAlSeleccionar) {
+            tab.setOnSelectionChanged(evento -> {
+                if (tab.isSelected()) {
+                    vista.recargarDatos();
+                }
+            });
+        }
+        return tab;
     }
 
     public static void main(String[] args) {

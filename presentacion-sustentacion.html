@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sustentación Final - Sistema de Gestión Académica UNIAJC</title>
+  <style>
+    :root {
+      --navy: #061c26;
+      --blue: #008fc5;
+      --magenta: #b3428f;
+      --lime: #c4d100;
+      --card-bg: #f1f6f8;
+      --card-border: #d9e4ea;
+      --text-main: #0f2530;
+      --text-muted: #4a5c66;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #1a262d;
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      max-width: 1280px;
+      max-height: 720px;
+      background: #ffffff;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Encabezados */
+    .header-dark {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 34px 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-dark h1 {
+      font-size: 2.5rem;
+      font-weight: 500;
+    }
+
+    .header-light {
+      padding: 36px 64px 10px 64px;
+    }
+
+    .header-light h1 {
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: #000000;
+    }
+
+    .header-light p.sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    /* Decoración geométrica esquina */
+    .hex-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--magenta) 0%, var(--blue) 50%, var(--lime) 100%);
+      clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 50% 80%, 0% 50%);
+      opacity: 0.9;
+    }
+
+    /* Contenido de diapositivas */
+    .content {
+      flex: 1;
+      padding: 28px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      height: 100%;
+      max-height: 390px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Tarjetas con barra lateral estilo UNICAMACHO */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 24px 22px 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+    }
+
+    .card.bar-magenta::before { background: var(--magenta); }
+    .card.bar-blue::before { background: var(--blue); }
+    .card.bar-lime::before { background: var(--lime); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card strong {
+      color: var(--text-main);
+    }
+
+    /* Pregunta orientadora */
+    .orientadora {
+      margin-top: 6px;
+    }
+
+    .orientadora h4 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .orientadora .pregunta {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--magenta);
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .orientadora .evidencia {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Layout dividido (Slides 3 y 5) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      height: 100%;
+    }
+
+    .split-layout.right {
+      grid-template-columns: 1fr 360px;
+    }
+
+    .side-panel {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-panel h1 {
+      font-size: 2.3rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-top: 60px;
+    }
+
+    .side-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+
+    .side-brand span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+      color: #b0c4ce;
+    }
+
+    .split-main {
+      padding: 42px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Portada */
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cover-center h1 {
+      font-size: 2.6rem;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .cover-center h2 {
+      font-size: 1.55rem;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+
+    .cover-center .project-name {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 36px;
+    }
+
+    .cover-center .meta {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    /* Pie de página institucional */
+    .footer {
+      padding: 12px 64px 22px 64px;
+    }
+
+    .footer-line {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 8px;
+    }
+
+    .footer-line .line {
+      flex: 1;
+      height: 2px;
+      background: var(--navy);
+    }
+
+    .footer-logo {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .footer-logo small {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      margin-top: 3px;
+    }
+
+    .footer-meta {
+      display: flex;
+      gap: 40px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Controles de navegación */
+    .controls {
+      position: fixed;
+      bottom: 16px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 28, 38, 0.9);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #fff;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    .controls button {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .controls button:hover {
+      opacity: 0.9;
+    }
+
+    .controls span {
+      font-size: 0.85rem;
+      padding: 0 6px;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        overflow: visible;
+        height: auto;
+      }
+      .deck {
+        max-width: none;
+        max-height: none;
+        box-shadow: none;
+        height: auto;
+      }
+      .slide {
+        display: flex !important;
+        height: 100vh;
+        page-break-after: always;
+      }
+      .controls {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- DIAPOSITIVA 1: PORTADA -->
+  <section class="slide active">
+    <div class="hex-corner" style="width: 240px; height: 340px;"></div>
+    <div class="cover-center">
+      <h1>SUSTENTACIÓN FINAL</h1>
+      <h2>PROYECTO INTEGRADOR</h2>
+      <div class="project-name">Sistema de Gestión Académica UNIAJC (Arquitectura MVC + PostgreSQL)</div>
+      <div class="meta">
+        <p style="color: var(--text-muted); margin-bottom: 6px;">Integrantes: <strong>Esteban Muñoz • Emmanuel</strong></p>
+        <p><strong>Programa / asignatura:</strong> Ingeniería de Sistemas / Práctica Académica 411-2026-2 • <strong>Docente:</strong> Gabriel Pérez</p>
+        <p style="color: var(--text-muted); margin-top: 24px; font-size: 0.95rem;">Santiago de Cali • 2026</p>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-logo" style="text-align: left;">
+        Viviendo Smart
+        <small>UNICAMACHO</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 2: 1. CONTEXTO Y PROBLEMA -->
+  <section class="slide">
+    <div class="header-dark">
+      <h1>1. Contexto y problema</h1>
+      <div class="hex-corner"></div>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card bar-magenta">
+          <h3>Contexto</h3>
+          <p>En el entorno universitario de la <strong>UNIAJC</strong> se requiere administrar de forma integrada la información de <strong>Estudiantes, Docentes, Materias, Grupos e Inscripciones</strong>.</p>
+          <p>Cuando estos registros se manejan de forma aislada o sin una arquitectura estructurada, se dificulta la trazabilidad y el mantenimiento del software académico.</p>
+        </div>
+        <div class="card bar-blue">
+          <h3>Problema identificado</h3>
+          <ul>
+            <li><strong>Mezcla de lógica e interfaz:</strong> aplicaciones académicas básicas suelen acoplar SQL directamente en la vista.</li>
+            <li><strong>Riesgo de inconsistencia:</strong> correos duplicados, datos vacíos o eliminación de estudiantes que ya tienen inscripciones activas.</li>
+            <li><strong>Bloqueos de interfaz:</strong> consultas a bases de datos remotas que congelan la ventana del usuario.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="orientadora">
+        <h4>Pregunta orientadora</h4>
+        <div class="pregunta">¿Cómo gestionar el ecosistema académico garantizando separación de capas, integridad de datos y una interfaz fluida?</div>
+        <div class="evidencia"><strong>Evidencia:</strong> Se diagnosticó la necesidad de desacoplar el acceso a datos (JDBC/PostgreSQL) de la lógica de negocio y la interfaz JavaFX.</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-line">
+        <div class="line"></div>
+        <div class="footer-logo">Viviendo Smart<small>UNICAMACHO</small></div>
+        <div class="line"></div>
+      </div>
+      <div class="footer-meta"><span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>01</span></div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 3: 2. OBJETIVOS, ALCANCE Y USUARIOS -->
+  <section class="slide">
+    <div class="header-light">
+      <h1>2. Objetivos, alcance y usuarios</h1>
+      <div class="hex-corner"></div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card bar-blue">
+          <h3>Objetivo general</h3>
+          <p>Desarrollar un sistema de gestión académica en Java bajo la arquitectura en capas (<strong>Modelo, DAO, Servicio, Controlador y Vista</strong>) conectado a PostgreSQL (Neon) para administrar de forma segura y validada la información universitaria.</p>
+        </div>
+        <div class="card bar-magenta">
+          <h3>Objetivos específicos</h3>
+          <ul>
+            <li>Diseñar el esquema relacional y las <strong>5 entidades POJO</strong> del ecosistema académico.</li>
+            <li>Implementar la capa <strong>DAO con JDBC</strong> para las 5 tablas (`Estudiante`, `Docente`, `Materia`, `Grupo`, `Inscripcion`).</li>
+            <li>Construir la lógica de negocio, controlador e interfaz <strong>JavaFX asíncrona</strong> para el módulo de Estudiantes.</li>
+          </ul>
+        </div>
+        <div class="card bar-lime">
+          <h3>Alcance y usuarios</h3>
+          <ul>
+            <li><strong>Incluye (Fase 1):</strong> Base de datos completa (5 tablas), 5 Modelos, 5 DAOs y flujo CRUD completo en JavaFX para <strong>Estudiantes</strong>.</li>
+            <li><strong>En proyección (Fases 2 y 3):</strong> Pestañas visuales de Docentes, Materias, Grupos e Inscripciones.</li>
+            <li><strong>Usuarios:</strong> Personal administrativo y coordinadores académicos.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Límite claro del proyecto:</strong> El backend de persistencia (Modelo + DAO + SQL) cubre las 5 entidades; la interfaz gráfica CRUD está 100% operativa en Estudiantes y preparada mediante plantilla genérica para los demás módulos.</p>
+    </div>
+    <div class="footer">
+      <div class="footer-line">
+        <div class="line"></div>
+        <div class="footer-logo">Viviendo Smart<small>UNICAMACHO</small></div>
+        <div class="line"></div>
+      </div>
+      <div class="footer-meta"><span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>02</span></div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 4: 3. SOLUCIÓN PROPUESTA Y FUNCIONALIDADES -->
+  <section class="slide">
+    <div class="split-layout">
+      <div class="side-panel">
+        <h1>3. Solución propuesta y funcionalidades</h1>
+        <div class="side-brand">Viviendo Smart<span>UNICAMACHO</span></div>
+      </div>
+      <div class="split-main">
+        <div>
+          <h3 style="color: var(--navy); margin-bottom: 8px;">Describan brevemente la solución</h3>
+          <p style="color: var(--text-muted); line-height: 1.5; font-size: 1rem;">
+            <strong>Sistema Académico UNIAJC</strong> permite gestionar registros estudiantiles y la persistencia de grupos, materias, docentes e inscripciones, dirigido a <strong>administradores académicos</strong>, para mejorar el control, validación e integridad de los datos universitarios.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin: 18px 0;">
+          <div class="card bar-blue">
+            <h3>Funcionalidades principales</h3>
+            <ul>
+              <li><strong>1. Gestión CRUD de Estudiantes:</strong> Registro, consulta, edición y eliminación desde JavaFX.</li>
+              <li><strong>2. Búsqueda en vivo y ejecución asíncrona:</strong> Filtrado instantáneo por ID, nombre, programa o correo sin congelar la ventana.</li>
+              <li><strong>3. Persistencia relacional (5 DAOs):</strong> Operaciones parametrizadas en PostgreSQL para todo el ecosistema.</li>
+            </ul>
+          </div>
+          <div class="card bar-magenta">
+            <h3>Relación con los requerimientos</h3>
+            <ul>
+              <li><strong>Validación de negocio:</strong> Formato de email por Regex, longitudes válidas y correo único.</li>
+              <li><strong>Integridad referencial:</strong> Bloquea el borrado de un estudiante si tiene inscripciones asociadas (`InscripcionDAO`).</li>
+              <li><strong>Seguridad:</strong> Credenciales externas en `config.properties` y consultas con `PreparedStatement`.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          Recorrido del usuario: [Vista JavaFX] ➔ [ControladorEstudiante] ➔ [EstudianteService (Validaciones)] ➔ [EstudianteDAO / InscripcionDAO] ➔ [PostgreSQL / Neon]
+        </div>
+
+        <div class="footer-meta" style="margin-top: 10px;">
+          <span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>03</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 5: 4. DISEÑO Y DESARROLLO DE LA SOLUCIÓN -->
+  <section class="slide">
+    <div class="header-light">
+      <h1>4. Diseño y desarrollo de la solución</h1>
+      <p class="sub">Organización en capas y trabajo colaborativo mediante ramas en Git.</p>
+      <div class="hex-corner"></div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card bar-magenta">
+          <h3>Diseño</h3>
+          <ul>
+            <li><strong>Patrón MVC + Servicio + DAO:</strong> Separación estricta donde el Modelo y Servicio nunca imprimen en consola.</li>
+            <li><strong>Modelo de Datos:</strong> 5 tablas relacionadas (`Estudiante`, `Docente`, `Materia`, `Grupo`, `Inscripcion`) con restricciones `CHECK`, `UNIQUE` y `FOREIGN KEY`.</li>
+            <li><strong>Diseño UI reutilizable:</strong> Clase abstracta `VistaCrudBase&lt;T&gt;` para estandarizar tablas y formularios.</li>
+          </ul>
+        </div>
+        <div class="card bar-blue">
+          <h3>Tecnologías</h3>
+          <ul>
+            <li><strong>Java 17 + Maven:</strong> Lenguaje LTS robusto y gestión automatizada de dependencias (`pom.xml`).</li>
+            <li><strong>JavaFX 21 + CSS:</strong> Interfaz gráfica moderna con pestañas, diálogos modales e indicadores de carga.</li>
+            <li><strong>PostgreSQL (Neon) + JDBC:</strong> Base de datos relacional en la nube con conexión Singleton.</li>
+            <li><strong>Git y GitHub:</strong> Ramas `feature/practica-Emmanuel-capa-modelo` y `feature/rama-esteban`.</li>
+          </ul>
+        </div>
+        <div class="card bar-lime">
+          <h3>Implementación</h3>
+          <ul>
+            <li><code>com.uniajc.modelo</code>: 5 clases POJO con constructores y encapsulamiento.</li>
+            <li><code>com.uniajc.db</code>: `ConexionDatabase` lee `config.properties`.</li>
+            <li><code>com.uniajc.dao</code>: 5 clases DAO con `try-with-resources`.</li>
+            <li><code>com.uniajc.servicios</code> y <code>controlador</code>: Reglas de negocio y orquestación.</li>
+            <li><code>com.uniajc.vista</code>: `MainApp`, `VistaEstudiante` y `TareaAsincrona`.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-line">
+        <div class="line"></div>
+        <div class="footer-logo">Viviendo Smart<small>UNICAMACHO</small></div>
+        <div class="line"></div>
+      </div>
+      <div class="footer-meta"><span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>04</span></div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 6: 5. DEMOSTRACIÓN Y PRUEBAS -->
+  <section class="slide">
+    <div class="split-layout right">
+      <div class="split-main">
+        <p style="color: var(--text-muted); font-size: 0.95rem;">La demostración evidencia el funcionamiento real de la aplicación conectada a PostgreSQL.</p>
+
+        <div class="grid-2" style="margin: 14px 0;">
+          <div class="card bar-blue">
+            <h3>Demostración en vivo</h3>
+            <ul>
+              <li><strong>1. Inicio:</strong> Ejecución de `Main.java` cargando las 5 pestañas y consultando estudiantes en segundo plano.</li>
+              <li><strong>2. Registro y filtro:</strong> Creación de un estudiante en diálogo modal y búsqueda en tiempo real.</li>
+              <li><strong>3. Edición y borrado:</strong> Doble clic sobre la fila para actualizar datos y confirmación antes de eliminar.</li>
+            </ul>
+          </div>
+          <div class="card bar-magenta">
+            <h3>Pruebas realizadas</h3>
+            <ul>
+              <li><strong>Compilación y paquetes:</strong> Se corrigieron rutas de paquetes e imports para compilación limpia en Maven.</li>
+              <li><strong>Validación de formularios:</strong> Prueba de correos mal formados, duplicados y campos vacíos.</li>
+              <li><strong>Protección de borrado:</strong> Verificación de bloqueo cuando el estudiante posee inscripciones.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background: var(--card-bg); border-radius: 14px; padding: 16px 22px; border: 1px solid var(--card-border);">
+          <h4 style="color: var(--navy); margin-bottom: 8px;">Ejemplo de evidencia de validación</h4>
+          <ul style="padding-left: 18px; color: var(--text-main); font-size: 0.93rem; line-height: 1.55;">
+            <li><strong>Caso probado:</strong> Intentar registrar un estudiante con un correo electrónico ya existente en la base de datos.</li>
+            <li><strong>Resultado esperado:</strong> El servicio (`EstudianteService`) debe rechazar el registro y mostrar una alerta clara en el formulario.</li>
+            <li><strong>Resultado obtenido:</strong> El sistema mostró el mensaje <em>"Ya existe un estudiante registrado con el correo..."</em> sin cerrar el formulario ni duplicar el dato (Satisfactorio).</li>
+          </ul>
+        </div>
+
+        <div class="footer-meta" style="margin-top: 10px;">
+          <span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>05</span>
+        </div>
+      </div>
+      <div class="side-panel">
+        <h1>5. Demostración y pruebas</h1>
+        <div class="side-brand">Viviendo Smart<span>UNICAMACHO</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 7: 6. RESULTADOS Y CONCLUSIONES -->
+  <section class="slide">
+    <div class="header-light">
+      <h1>6. Resultados y conclusiones</h1>
+      <p class="sub">Logros alcanzados por el equipo, aprendizajes técnicos y proyección del sistema.</p>
+      <div class="hex-corner"></div>
+    </div>
+    <div class="content">
+      <div class="grid-3">
+        <div class="card bar-magenta">
+          <h3>Resultados logrados</h3>
+          <ul>
+            <li><strong>Arquitectura limpia:</strong> Separación total entre interfaz JavaFX, lógica de negocio y persistencia JDBC.</li>
+            <li><strong>Persistencia completa:</strong> 5 tablas SQL, 5 modelos POJO y 5 DAOs funcionales y estandarizados.</li>
+            <li><strong>Módulo Estudiantes al 100%:</strong> CRUD completo, asíncrono y con validaciones de integridad.</li>
+          </ul>
+        </div>
+        <div class="card bar-blue">
+          <h3>Aprendizajes y trabajo en equipo</h3>
+          <ul>
+            <li><strong>Flujo Git colaborativo:</strong> Integración mediante ramas por integrante y Pull Requests (Capa Modelo + Capa DAO/Servicios/Vista).</li>
+            <li><strong>Buenas prácticas JDBC:</strong> Uso de `PreparedStatement`, `Optional&lt;T&gt;` y cierre automático con `try-with-resources`.</li>
+            <li><strong>Experiencia de usuario:</strong> Uso de hilos (`TareaAsincrona`) para evitar bloqueos de red.</li>
+          </ul>
+        </div>
+        <div class="card bar-lime">
+          <h3>Trabajo futuro (Fases 2 y 3)</h3>
+          <ul>
+            <li><strong>Fase 2:</strong> Conectar `DocenteDAO` y `MateriaDAO` a nuevas vistas heredando de `VistaCrudBase&lt;T&gt;`.</li>
+            <li><strong>Fase 3:</strong> Habilitar las pestañas de Grupos e Inscripciones con selectores desplegables y cálculo de notas.</li>
+            <li><strong>Pruebas unitarias:</strong> Ampliar cobertura automatizada con JUnit 5 y Mockito.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-line">
+        <div class="line"></div>
+        <div class="footer-logo">Viviendo Smart<small>UNICAMACHO</small></div>
+        <div class="line"></div>
+      </div>
+      <div class="footer-meta"><span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>06</span></div>
+    </div>
+  </section>
+
+  <!-- DIAPOSITIVA 8: 8. ANEXOS -->
+  <section class="slide">
+    <div class="header-dark">
+      <h1>8. Anexos: Arquitectura y Modelo Relacional</h1>
+      <div class="hex-corner"></div>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card bar-blue">
+          <h3>Estructura de Paquetes Implementada</h3>
+          <pre style="font-family: Consolas, monospace; font-size: 0.84rem; color: var(--navy); line-height: 1.45; margin-top: 6px;">
+com.uniajc
+├── Main.java (Lanzador JavaFX)
+├── db/
+│   └── ConexionDatabase.java (Singleton JDBC)
+├── modelo/
+│   ├── Estudiante.java, Docente.java, Materia.java
+│   └── Grupo.java, Inscripcion.java
+├── dao/
+│   ├── EstudianteDAO.java, DocenteDAO.java, MateriaDAO.java
+│   └── GrupoDAO.java, InscripcionDAO.java
+├── servicios/
+│   └── EstudianteService.java (Validaciones Regex + Unicidad)
+├── controlador/
+│   └── ControladorEstudiante.java
+└── vista/
+    ├── MainApp.java (5 pestañas)
+    ├── VistaCrudBase.java (Plantilla genérica CRUD)
+    ├── VistaEstudiante.java
+    └── TareaAsincrona.java (Hilos en segundo plano)</pre>
+        </div>
+        <div class="card bar-magenta">
+          <h3>Relaciones de Base de Datos (`sql/schema.sql`)</h3>
+          <ul>
+            <li><strong>Estudiante (1) ── (*) Inscripcion:</strong> Un estudiante se matricula en varios grupos (`id_estudiante`).</li>
+            <li><strong>Grupo (1) ── (*) Inscripcion:</strong> Un grupo contiene múltiples alumnos con nota (`0.0` a `5.0`) y estado (`ACTIVO`, `APROBADO`, `REPROBADO`, `CANCELADO`).</li>
+            <li><strong>Materia (1) ── (*) Grupo:</strong> Una asignatura con créditos (`1` a `10`) se dicta en uno o varios grupos (`id_materia`).</li>
+            <li><strong>Docente (1) ── (*) Grupo:</strong> Un docente imparte uno o varios grupos (`id_docente`).</li>
+            <li><strong>Protección SQL:</strong> Cláusulas `ON DELETE RESTRICT` y `UNIQUE(id_estudiante, id_grupo)`.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-line">
+        <div class="line"></div>
+        <div class="footer-logo">Viviendo Smart<small>UNICAMACHO</small></div>
+        <div class="line"></div>
+      </div>
+      <div class="footer-meta"><span>PROYECTO INTEGRADOR • PRESENTACIÓN FINAL</span><span>08</span></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="controls">
+  <button onclick="cambiarSlide(-1)">◀ Anterior</button>
+  <span id="contador">1 / 8</span>
+  <button onclick="cambiarSlide(1)">Siguiente ▶</button>
+  <button onclick="window.print()" style="background: var(--magenta);">Exportar PDF</button>
+</div>
+
+<script>
+  let actual = 0;
+  const slides = document.querySelectorAll('.slide');
+  const contador = document.getElementById('contador');
+
+  function mostrarSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    actual = index;
+    contador.textContent = (actual + 1) + ' / ' + slides.length;
+  }
+
+  function cambiarSlide(delta) {
+    mostrarSlide(actual + delta);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') cambiarSlide(1);
+    if (e.key === 'ArrowLeft') cambiarSlide(-1);
+  });
+</script>
+
+</body>
+</html>
