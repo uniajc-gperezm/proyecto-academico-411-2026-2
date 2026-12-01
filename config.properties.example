@@ -1,5 +1,23 @@
 # Archivo de ejemplo de configuración de base de datos (PostgreSQL en Neon)
 # Copia este archivo como "config.properties" en la raíz del proyecto y reemplaza con tus credenciales reales.
+#
+# Alternativa opcional: puedes definir variables de entorno (tienen prioridad por clave sobre este archivo).
+# Si defines las tres variables de entorno, el archivo config.properties no es necesario:
+#
+# Windows (CMD, persistente):
+#   setx DB_URL "jdbc:postgresql://ep-ejemplo-123456.us-east-2.aws.neon.tech/neondb?sslmode=require"
+#   setx DB_USERNAME "tu_usuario_neon"
+#   setx DB_PASSWORD "tu_password_neon"
+#
+# Windows (PowerShell, sesión actual):
+#   $env:DB_URL="jdbc:postgresql://ep-ejemplo-123456.us-east-2.aws.neon.tech/neondb?sslmode=require"
+#   $env:DB_USERNAME="tu_usuario_neon"
+#   $env:DB_PASSWORD="tu_password_neon"
+#
+# Linux / Mac (bash/zsh):
+#   export DB_URL="jdbc:postgresql://ep-ejemplo-123456.us-east-2.aws.neon.tech/neondb?sslmode=require"
+#   export DB_USERNAME="tu_usuario_neon"
+#   export DB_PASSWORD="tu_password_neon"
 
 URL=jdbc:postgresql://ep-ejemplo-123456.us-east-2.aws.neon.tech/neondb?sslmode=require
 USERNAME=tu_usuario_neon

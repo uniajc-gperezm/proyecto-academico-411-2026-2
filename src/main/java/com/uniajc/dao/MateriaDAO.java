@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class MateriaDAO {
+public class MateriaDAO implements CrudDAO<Materia> {
 
     public boolean insertar(Materia materia) {
         String sql = "INSERT INTO Materia (name, credits) VALUES (?, ?)";
@@ -49,6 +49,12 @@ public class MateriaDAO {
             System.err.println("Error al obtener materias: " + e.getMessage());
         }
         return lista;
+    }
+
+    // Método puente para cumplir con la interfaz común CrudDAO<Materia>
+    @Override
+    public List<Materia> obtenerTodos() {
+        return obtenerTodas();
     }
 
     public boolean actualizar(Materia materia) {

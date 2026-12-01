@@ -87,6 +87,14 @@ public class InscripcionService {
         }
     }
 
+    // Calcula el promedio del estudiante invocando la función almacenada en PostgreSQL
+    public double obtenerPromedioEstudiante(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("El ID del estudiante debe ser mayor que cero.");
+        }
+        return inscripcionDAO.obtenerPromedioEstudiante(id);
+    }
+
     private void validarDatosInscripcion(Inscripcion inscripcion) {
         if (inscripcion == null) {
             throw new IllegalArgumentException("Los datos de la inscripción son obligatorios.");

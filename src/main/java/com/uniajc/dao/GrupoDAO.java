@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class GrupoDAO {
+public class GrupoDAO implements CrudDAO<Grupo> {
 
     public boolean insertar(Grupo grupo) {
         String sql = "INSERT INTO Grupo (id_materia, id_docente, classroom, schedule) VALUES (?, ?, ?, ?)";

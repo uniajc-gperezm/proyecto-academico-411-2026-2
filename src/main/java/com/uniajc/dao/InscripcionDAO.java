@@ -2,15 +2,18 @@ package com.uniajc.dao;
 
 import com.uniajc.modelo.Inscripcion;
 import com.uniajc.db.ConexionDatabase;
+import java.math.BigDecimal;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class InscripcionDAO {
+public class InscripcionDAO implements CrudDAO<Inscripcion> {
 
     public boolean insertar(Inscripcion inscripcion) {
         String sql = "INSERT INTO Inscripcion (id_estudiante, id_grupo, final_grade, status) VALUES (?, ?, ?, ?)";
@@ -112,5 +115,29 @@ public class InscripcionDAO {
             System.err.println("Error al buscar inscripción por ID: " + e.getMessage());
         }
         return Optional.empty();
+    }
+
+    // Método puente para cumplir con la interfaz común CrudDAO<Inscripcion>
+    @Override
+    public List<Inscripcion> obtenerTodos() {
+        return obtenerTodas();
+    }
+
+    // Invoca la función almacenada fn_promedio_estudiante en PostgreSQL mediante CallableStatement
+    public double obtenerPromedioEstudiante(int idEstudiante) {
+        String sql = "{ ? = call fn_promedio_estudiante(?) }";
+        try (Connection conn = ConexionDatabase.getConnection();
+             CallableStatement cs = conn.prepareCall(sql)) {
+
+            cs.registerOutParameter(1, Types.NUMERIC);
+            cs.setInt(2, idEstudiante);
+            cs.execute();
+
+            BigDecimal promedio = cs.getBigDecimal(1);
+            return promedio != null ? promedio.doubleValue() : 0.0;
+        } catch (SQLException e) {
+            System.err.println("Error al calcular el promedio del estudiante: " + e.getMessage());
+            return 0.0;
+        }
     }
 }

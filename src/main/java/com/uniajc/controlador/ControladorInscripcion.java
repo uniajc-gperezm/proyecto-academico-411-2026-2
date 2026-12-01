@@ -85,6 +85,10 @@ public class ControladorInscripcion {
         inscripcionService.eliminarInscripcion(id);
     }
 
+    public double obtenerPromedioEstudiante(int id) {
+        return inscripcionService.obtenerPromedioEstudiante(id);
+    }
+
     public List<Estudiante> obtenerEstudiantesDisponibles() {
         return estudianteService.obtenerTodosLosEstudiantes();
     }

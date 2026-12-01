@@ -42,3 +42,12 @@ CREATE TABLE IF NOT EXISTS Inscripcion (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(id_estudiante, id_grupo)
 );
+
+-- Función almacenada de solo lectura para calcular el promedio de un estudiante
+CREATE OR REPLACE FUNCTION fn_promedio_estudiante(p_id_estudiante INT)
+RETURNS NUMERIC AS $$
+    SELECT COALESCE(ROUND(AVG(final_grade), 2), 0)
+    FROM Inscripcion
+    WHERE id_estudiante = p_id_estudiante
+      AND status IN ('ACTIVO', 'APROBADO', 'REPROBADO');
+$$ LANGUAGE SQL;

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class EstudianteDAO {
+public class EstudianteDAO implements CrudDAO<Estudiante> {
 
     public boolean insertar(Estudiante estudiante) {
         String sql = "INSERT INTO Estudiante (name, program, email) VALUES (?, ?, ?)";
